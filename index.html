@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyber Quiz Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3 27 8v8c0 7-4.6 11-11 13C9.6 27 5 23 5 16V8l11-5Z" />
+            <path d="M11 16.2 14.2 19 21.4 11" />
+          </svg>
+          <div>
+            <p class="eyeline">Modo examen</p>
+            <h1>Cyber Quiz Lab</h1>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <div class="timer-box" aria-label="Exam timer">
+            <span id="timerLabel">02:00:00</span>
+            <small>Tiempo</small>
+          </div>
+          <button id="startExam" class="primary-button" type="button" disabled>Iniciar 2h</button>
+          <button id="submitExam" class="icon-button" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>Entregar</span>
+          </button>
+          <label class="remember-toggle" title="Stores the imported bank only in this browser">
+            <input id="rememberBank" type="checkbox" />
+            <span>Remember local</span>
+          </label>
+          <button id="exportProgress" class="icon-button" type="button" title="Export progress" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+              <path d="M5 19h14" />
+            </svg>
+            <span>Export</span>
+          </button>
+          <button id="resetProgress" class="icon-button danger" type="button" title="Reset exam" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16" />
+              <path d="M10 11v6m4-6v6" />
+              <path d="M6 7l1 14h10l1-14" />
+              <path d="M9 7V4h6v3" />
+            </svg>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-rail" aria-label="Question controls">
+          <section id="dropZone" class="import-zone">
+            <input id="fileInput" type="file" accept=".json,application/json" hidden />
+            <button id="loadFile" class="primary-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v10m0 0 4-4m-4 4-4-4" />
+                <path d="M4 20h16" />
+              </svg>
+              <span>Cargar JSON</span>
+            </button>
+            <button id="loadSample" class="ghost-button" type="button">Muestra</button>
+            <p id="fileMeta">No bank loaded</p>
+          </section>
+
+          <section class="score-strip" aria-label="Exam summary">
+            <div>
+              <span id="statTotal">0</span>
+              <p>Total</p>
+            </div>
+            <div>
+              <span id="statCorrect">0</span>
+              <p id="statCorrectLabel">Answered</p>
+            </div>
+            <div>
+              <span id="statPartial">0</span>
+              <p id="statPartialLabel">Flagged</p>
+            </div>
+            <div>
+              <span id="statMissed">0</span>
+              <p id="statMissedLabel">Open</p>
+            </div>
+          </section>
+
+          <section class="filter-block" aria-label="Filters">
+            <button class="filter-button active" type="button" data-filter="all">Todas</button>
+            <button class="filter-button" type="button" data-filter="incorrect">Malas</button>
+            <button class="filter-button" type="button" data-filter="partial">Parciales</button>
+            <button class="filter-button" type="button" data-filter="unanswered">Abiertas</button>
+            <button class="filter-button" type="button" data-filter="flagged">Marcadas</button>
+          </section>
+
+          <div class="list-head">
+            <span id="visibleCount">0 shown</span>
+            <button id="shuffleOrder" class="mini-button" type="button" disabled title="Shuffle order">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M4 7h4c5 0 5 10 10 10h3" />
+                <path d="M21 16v5h-5" />
+                <path d="M4 17h4c1.7 0 2.9-1.1 4-2.5" />
+                <path d="M15 8.5c.9-.9 1.9-1.5 3-1.5h3" />
+              </svg>
+            </button>
+          </div>
+          <nav id="questionList" class="question-list" aria-label="Question list"></nav>
+        </aside>
+
+        <section class="quiz-area" aria-live="polite">
+          <div id="emptyState" class="empty-state">
+            <svg viewBox="0 0 160 120" aria-hidden="true">
+              <rect x="24" y="20" width="112" height="80" rx="8" />
+              <path d="M48 48h64M48 62h42M48 76h52" />
+              <circle cx="116" cy="76" r="14" />
+              <path d="m110 76 4 4 8-9" />
+            </svg>
+            <h2 id="emptyTitle">Carga el JSON privado para iniciar.</h2>
+            <p id="emptyText">El examen dura 2 horas y la correccion sale al final.</p>
+            <button id="emptyLoadFile" class="primary-button" type="button">Cargar JSON</button>
+            <button id="emptyStartExam" class="primary-button" type="button" hidden>Iniciar 2h</button>
+          </div>
+
+          <article id="quizCard" class="quiz-card" hidden>
+            <div class="question-topline">
+              <div>
+                <p id="questionDomain" class="domain-label"></p>
+                <h2 id="questionTitle"></h2>
+              </div>
+              <button id="flagQuestion" class="flag-button" type="button" title="Flag question">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 21V4h12l-2 5 2 5H6" />
+                </svg>
+              </button>
+            </div>
+
+            <p id="questionStem" class="question-stem"></p>
+            <div id="answerList" class="answer-list"></div>
+
+            <div id="resultPanel" class="result-panel" hidden>
+              <div>
+                <span id="resultBadge" class="result-badge"></span>
+                <p id="resultText"></p>
+              </div>
+              <div id="rationaleList" class="rationale-list"></div>
+            </div>
+
+            <div class="quiz-actions">
+              <button id="prevQuestion" class="icon-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Prev</span>
+              </button>
+              <button id="clearAnswer" class="ghost-button" type="button">Limpiar</button>
+              <button id="submitExamBottom" class="primary-button" type="button" disabled>Entregar examen</button>
+              <button id="nextQuestion" class="icon-button" type="button" disabled>
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <aside class="right-rail" aria-label="Review details">
+          <section class="review-block">
+            <div class="review-head">
+              <h2>Examen</h2>
+              <span id="originalStatus" class="status-pill neutral">No data</span>
+            </div>
+            <dl class="review-grid">
+              <div>
+                <dt>Tu respuesta</dt>
+                <dd id="originalAnswer">-</dd>
+              </div>
+              <div>
+                <dt>Correcta</dt>
+                <dd id="correctAnswer">-</dd>
+              </div>
+              <div>
+                <dt>Resultado</dt>
+                <dd id="practiceProgress">-</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="review-block">
+            <h2>Progreso</h2>
+            <div class="session-meter">
+              <span id="meterFill"></span>
+            </div>
+            <p id="sessionText" class="session-text">Carga un JSON para preparar el examen.</p>
+          </section>
+
+          <section id="finalReport" class="review-block final-report" hidden>
+            <h2>Resultado final</h2>
+            <div class="final-score">
+              <span id="finalScore">0%</span>
+              <p id="finalScoreText">-</p>
+            </div>
+            <div id="finalCounts" class="final-counts"></div>
+            <div id="missedList" class="missed-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

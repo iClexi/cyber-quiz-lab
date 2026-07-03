@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "total": 3
+  },
+  "questions": [
+    {
+      "question": 1,
+      "review_status": "correcta",
+      "stem": "Which practice best reduces risk when a service account needs only one automation permission?",
+      "format": "single",
+      "content_mapping_title": "Access Control",
+      "selected_answers": [
+        "Grant the smallest permission set needed for the task."
+      ],
+      "correct_answers": [
+        "Grant the smallest permission set needed for the task."
+      ],
+      "options": [
+        {
+          "index": 1,
+          "text": "Grant the smallest permission set needed for the task.",
+          "rationale": "This follows least privilege.",
+          "is_correct": true,
+          "selected": true
+        },
+        {
+          "index": 2,
+          "text": "Reuse a shared administrator account.",
+          "rationale": "Shared privileged accounts reduce accountability.",
+          "is_correct": false,
+          "selected": false
+        },
+        {
+          "index": 3,
+          "text": "Disable logging for the automation account.",
+          "rationale": "Logging is needed for review and investigation.",
+          "is_correct": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "question": 2,
+      "review_status": "parcial",
+      "stem": "Select the controls that help protect data if a laptop is lost.",
+      "format": "multiple",
+      "content_mapping_title": "Data Security",
+      "selected_answers": [
+        "Full-disk encryption"
+      ],
+      "correct_answers": [
+        "Full-disk encryption",
+        "Screen lock with strong authentication"
+      ],
+      "options": [
+        {
+          "index": 1,
+          "text": "Full-disk encryption",
+          "rationale": "Encryption protects data at rest.",
+          "is_correct": true,
+          "selected": true
+        },
+        {
+          "index": 2,
+          "text": "Screen lock with strong authentication",
+          "rationale": "Authentication helps prevent casual access.",
+          "is_correct": true,
+          "selected": false
+        },
+        {
+          "index": 3,
+          "text": "Publicly post the recovery key",
+          "rationale": "Recovery keys must be protected.",
+          "is_correct": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "question": 3,
+      "review_status": "incorrecta",
+      "stem": "What does a security baseline provide?",
+      "format": "single",
+      "content_mapping_title": "Security Operations",
+      "selected_answers": [
+        "A guarantee that compromise is impossible"
+      ],
+      "correct_answers": [
+        "A consistent minimum configuration standard"
+      ],
+      "options": [
+        {
+          "index": 1,
+          "text": "A consistent minimum configuration standard",
+          "rationale": "Baselines define expected secure configuration.",
+          "is_correct": true,
+          "selected": false
+        },
+        {
+          "index": 2,
+          "text": "A guarantee that compromise is impossible",
+          "rationale": "No baseline can guarantee perfect security.",
+          "is_correct": false,
+          "selected": true
+        },
+        {
+          "index": 3,
+          "text": "A replacement for monitoring",
+          "rationale": "Monitoring is still required.",
+          "is_correct": false,
+          "selected": false
+        }
+      ]
+    }
+  ]
+}

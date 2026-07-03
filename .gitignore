@@ -1,0 +1,5 @@
+# Keep private assessment exports out of any public GitHub Pages repo.
+pluralsight_full_question_report.json
+*full_question_report*.json
+*.private.json
+exam-smoke*.png
