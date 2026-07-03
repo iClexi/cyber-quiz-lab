@@ -989,6 +989,15 @@ document.addEventListener("keydown", (event) => {
 });
 
 (async function bootstrap() {
+  if (globalThis.PRIVATE_QUESTION_BANK) {
+    try {
+      await loadFromText(JSON.stringify(globalThis.PRIVATE_QUESTION_BANK), "questions.private.js");
+      return;
+    } catch {
+      // Fall through to remembered/imported banks if the private bundle is malformed.
+    }
+  }
+
   try {
     const saved = JSON.parse(localStorage.getItem(BANK_KEY) || "null");
     if (saved?.rawText) {

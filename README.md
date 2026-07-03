@@ -15,6 +15,8 @@ Static GitHub Pages exam app for using a private local JSON export.
 
 The real question bank is not included in this folder. The page reads the JSON in your browser. Do not commit the private JSON file to a public repository.
 
+For local-only use, an ignored `questions.private.js` file can preload a private bank automatically. That file must stay out of GitHub.
+
 ## GitHub Pages
 
 Publish these files from the repository root or from `/docs`:

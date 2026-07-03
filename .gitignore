@@ -2,4 +2,5 @@
 pluralsight_full_question_report.json
 *full_question_report*.json
 *.private.json
+questions.private.js
 exam-smoke*.png
