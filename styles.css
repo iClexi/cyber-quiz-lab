@@ -500,6 +500,28 @@ button:disabled {
   margin: 0;
 }
 
+.question-mode {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 10px 0 0;
+  min-height: 30px;
+  padding: 6px 10px;
+}
+
+.question-mode.single {
+  background: var(--teal-2);
+  color: #075f58;
+}
+
+.question-mode.multi {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
 .flag-button {
   flex: 0 0 auto;
   min-height: 38px;

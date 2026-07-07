@@ -130,6 +130,7 @@ const els = {
   quizCard: document.querySelector("#quizCard"),
   questionDomain: document.querySelector("#questionDomain"),
   questionTitle: document.querySelector("#questionTitle"),
+  questionMode: document.querySelector("#questionMode"),
   questionStem: document.querySelector("#questionStem"),
   answerList: document.querySelector("#answerList"),
   resultPanel: document.querySelector("#resultPanel"),
@@ -582,11 +583,16 @@ function renderQuestion() {
 
   const progress = getProgress(question);
   const selected = new Set(progress.selected ?? []);
-  const inputType = question.correctIndexes.length > 1 ? "checkbox" : "radio";
+  const multiSelect = isMultiSelect(question);
+  const inputType = multiSelect ? "checkbox" : "radio";
   const canAnswer = state.examStarted && !state.examSubmitted;
 
   els.questionDomain.textContent = question.domain;
   els.questionTitle.textContent = `Question ${question.number}`;
+  els.questionMode.textContent = multiSelect
+    ? "Seleccion multiple: elige todas las que apliquen"
+    : "Seleccion unica: elige una respuesta";
+  els.questionMode.className = `question-mode ${multiSelect ? "multi" : "single"}`;
   els.questionStem.textContent = question.stem;
   els.flagQuestion.classList.toggle("active", isFlagged(question));
   els.flagQuestion.setAttribute("aria-pressed", String(isFlagged(question)));
@@ -810,6 +816,10 @@ function formatTime(ms) {
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
   return [hours, minutes, seconds].map((value) => String(value).padStart(2, "0")).join(":");
+}
+
+function isMultiSelect(question) {
+  return question.correctIndexes.length > 1 || /^multi[_-]?select$/i.test(String(question.format || ""));
 }
 
 function updateTimerDisplay() {
